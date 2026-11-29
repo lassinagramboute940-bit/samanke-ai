@@ -1,1 +1,151 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMANKE AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b10;color:#fff;font-family:Arial,sans-serif}
+header{background:#111720;padding:22px 16px;border-bottom:2px solid #c69b35}
+.logo{font-size:27px;font-weight:bold;color:#e5b94d}
+.sub{color:#aaa;font-size:12px;margin-top:7px}
+main{padding:16px;max-width:700px;margin:auto}
+h2{color:#e5b94d;font-size:19px}
+.card{background:#151c26;border:1px solid #343d49;border-radius:12px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:#c69b35;color:#101010;border:0;padding:12px;border-radius:8px;font-weight:bold;cursor:pointer}
+.menu button{width:100%;margin-bottom:8px;text-align:left;background:#202936;color:white}
+input,select{width:100%;padding:13px;margin:7px 0;background:#080d15;border:1px solid #48515d;border-radius:7px;color:white}
+.gold{color:#e5b94d}
+.result{padding:12px;background:#202936;border-radius:8px;margin-top:12px}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">👑 SAMANKE AI</div>
+<div class="sub">INTELLIGENCE • ANALYSE • PRÉDICTION</div>
+<div class="sub">Plateforme sportive intelligente</div>
+</header>
+
+<main>
+<div class="card">
+<h2>Tableau de bord</h2>
+<p>Bienvenue sur SAMANKE AI.</p>
+<div class="grid">
+<div class="result">Statut<br><b class="gold">Prototype actif</b></div>
+<div class="result">Monnaie<br><b class="gold">FCFA</b></div>
+</div>
+</div>
+
+<h2>Nos modules</h2>
+<div class="menu">
+<button onclick="ouvrir('football')">⚽ Football réel</button>
+<button onclick="ouvrir('fc26')">🎮 FIFA / FC 26 virtuel</button>
+<button onclick="ouvrir('sport')">🏆 Sports virtuels</button>
+<button onclick="ouvrir('tvbet')">🎲 Jeux TVBET</button>
+<button onclick="ouvrir('montante')">📊 Calculateur de montante</button>
+</div>
+
+<section id="football" class="card">
+<h2>Analyse des matchs</h2>
+<label>Équipe domicile</label>
+<input id="equipe1" placeholder="Exemple : Real Madrid">
+<label>Équipe extérieure</label>
+<input id="equipe2" placeholder="Exemple : Barcelona">
+<label>Compétition</label>
+<input id="competition" placeholder="Nom du championnat">
+<label>Score de l'équipe domicile</label>
+<input id="score1" type="number" min="0" placeholder="Buts marqués">
+<label>Score de l'équipe extérieure</label>
+<input id="score2" type="number" min="0" placeholder="Buts marqués">
+<button onclick="analyser()">Préparer l'analyse</button>
+<div id="resultat" class="result">En attente des données du match.</div>
+</section>
+
+<section id="fc26" class="card">
+<h2>FIFA / FC 26 virtuel</h2>
+<p>Module d'analyse des matchs virtuels.</p>
+<p class="gold">Scores exacts • Statistiques • Historique</p>
+<p>Les données des matchs seront intégrées au moteur d'analyse.</p>
+</section>
+
+<section id="sport" class="card">
+<h2>Sports virtuels</h2>
+<p>Football virtuel, courses et autres disciplines.</p>
+<p class="gold">Module en développement.</p>
+</section>
+
+<section id="tvbet" class="card">
+<h2>Univers TVBET</h2>
+<p>TVBET Poker • TVBET Wheel</p>
+<p>Autres jeux TVBET à intégrer.</p>
+<p class="gold">Module en développement.</p>
+</section>
+
+<section id="montante" class="card">
+<h2>Calculateur de montante</h2>
+<label>Capital initial (FCFA)</label>
+<input id="capital" type="number" placeholder="10000">
+<label>Multiplicateur</label>
+<input id="multiplicateur" type="number" step="0.1" placeholder="2">
+<label>Nombre d'étapes</label>
+<input id="etapes" type="number" placeholder="5">
+<button onclick="calculer()">Calculer</button>
+<div id="montanteresultat" class="result">Résultat du calcul.</div>
+</section>
+</main>
+
+<footer>
+SAMANKE AI © 2026<br>
+Prototype de démonstration — Aucune prédiction garantie.
+</footer>
+
+<script>
+function ouvrir(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function analyser(){
+let a=document.getElementById('equipe1').value;
+let b=document.getElementById('equipe2').value;
+let c=document.getElementById('competition').value;
+let s1=document.getElementById('score1').value;
+let s2=document.getElementById('score2').value;
+
+if(!a||!b||s1===''||s2===''){
+alert('Remplissez les informations du match.');
+return;
+}
+
+document.getElementById('resultat').innerHTML=
+'<b class="gold">Données du match enregistrées</b><br>'+
+a+' : '+s1+' buts<br>'+
+b+' : '+s2+' buts<br>'+
+'Compétition : '+(c||'Non précisée')+
+'<br><br>Moteur de prédiction avancé à connecter.';
+}
+
+function calculer(){
+let c=Number(document.getElementById('capital').value);
+let m=Number(document.getElementById('multiplicateur').value);
+let n=Number(document.getElementById('etapes').value);
+
+if(c<=0||m<=0||n<=0||n>20){
+alert('Vérifiez les valeurs saisies.');
+return;
+}
+
+let total=c*Math.pow(m,n);
+document.getElementById('montanteresultat').innerHTML=
+'Capital initial : '+c.toLocaleString('fr-FR')+' FCFA<br>'+
+'Montant théorique après '+n+' étapes : <b class="gold">'+
+total.toLocaleString('fr-FR',{maximumFractionDigits:0})+
+' FCFA</b><br><small>Simulation mathématique, sans garantie de gain.</small>';
+}
+</script>
+</body>
+</html>
+
